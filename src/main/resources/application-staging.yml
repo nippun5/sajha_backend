@@ -1,0 +1,8 @@
+# Hosted private staging only. Do not set SPRING_PROFILES_ACTIVE=local on Render.
+server:
+  address: 0.0.0.0
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}

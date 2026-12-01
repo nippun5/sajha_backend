@@ -17,7 +17,7 @@ import java.util.Base64;
 
 /** Twilio Verify v2. Disabled without real provider credentials; never generates demo OTPs. */
 @Component
-@Profile("!local")
+@Profile("!local & !staging")
 public class TwilioVerifyClient implements PhoneVerifyGateway {
     private final String accountSid,authToken,serviceSid;
     private final JsonMapper json;
