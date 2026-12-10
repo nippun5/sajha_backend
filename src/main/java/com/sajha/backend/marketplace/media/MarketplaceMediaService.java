@@ -207,10 +207,13 @@ public class MarketplaceMediaService {
         String key = UUID.randomUUID() + "." + clean.extension();
         try {
             store(key, clean);
-        } catch (IOException ex) {
-            log.warn("Failed to store marketplace image", ex);
-            throw new ApiProblem(HttpStatus.SERVICE_UNAVAILABLE, "MEDIA_STORAGE_FAILURE",
-                "Unable to store image right now");
+        } catch (IOException | RuntimeException ex) {
+            log.error("Cloudinary image upload failed", ex);
+            throw new ApiProblem(
+                    HttpStatus.SERVICE_UNAVAILABLE,
+                    "MEDIA_STORAGE_FAILURE",
+                    "Image upload failed. Please try again."
+            );
         }
         try {
             var record = media.saveAndFlush(new ListingMedia(
